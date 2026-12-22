@@ -477,6 +477,7 @@ canvas.onpointermove = (e) => {
   kick = Math.min(0.09, kick + Math.abs(e.movementX) * 0.0005);
 };
 const lastSafe = V();
+import { landing, aim } from './landing.js'
 let ratio = 1;
 function resize(w, h) {
   renderer.setSize(w, h, false);
@@ -501,8 +502,8 @@ function paint(p, dt = 0, full = false) {
   camera.setViewOffset(
     W,
     H,
-    full ? 0 : shift * 0.5,
-    full ? 0 : (H - h) * 0.5,
+    full ? 0 : shift * 0.5 * (1-landing) - (W>H ? W*.19*landing : 0),
+    full ? 0 : (H - h) * 0.5 * (1-landing) + (W<=H ? H*.17*landing : 0),
     W,
     H,
   );
@@ -568,10 +569,10 @@ function paint(p, dt = 0, full = false) {
     (drift * (Math.sin(time) + kick * 8) - root.position.y) * inertia;
   const follow = deep && free ? p.parallax * 0.003 : 0;
   root.rotation.x +=
-    (pointer.y * follow + drift * Math.sin(time * 0.56) - root.rotation.x) *
+    (aim.y * landing * .65 + pointer.y * follow + drift * Math.sin(time * 0.56) - root.rotation.x) *
     inertia;
   root.rotation.y +=
-    (pointer.x * follow + drift * Math.cos(time * 0.38) - root.rotation.y) *
+    (aim.x * landing * 1.4 + pointer.x * follow + drift * Math.cos(time * 0.38) - root.rotation.y) *
     inertia;
   root.rotation.z +=
     (drift * Math.sin(time * 0.37) - root.rotation.z) * inertia;

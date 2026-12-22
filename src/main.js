@@ -1,3 +1,5 @@
+import './landing.css'
+import { readyToEnter } from './landing.js'
 import { portableMesh } from "./material.js";
 import { museum, collect } from "./museum";
 import "./style.css";
@@ -553,7 +555,7 @@ function saveFile(blob, ext) {
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
 const recipe = () => ({
-  version: "4.1.0",
+  version: "4.2.0",
   schemaVersion: 5,
   exhibition: p.exhibition,
   p: { ...p },
@@ -726,7 +728,7 @@ $("#file").onchange = async (e) => {
 };
 render();
 S.loop(() => p);
-generate(false, true);
+generate(false, true, readyToEnter);
 import { sound } from "./audio";
 sound(() => p);
 

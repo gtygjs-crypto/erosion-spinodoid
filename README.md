@@ -1,4 +1,8 @@
-# 蚀石 EROSION · 4.1.0
+# 蚀石 EROSION · 4.2.0
+
+开场使用同一实时网格。移动指针或触屏滑动观察岩体，点击「进入创作」或按 Enter / 空格进入参数界面。开启减少动态效果时立即进入。刷新重看，切换场景不重播。离线版与在线版使用相同入口。
+
+## 作品说明
 
 从深空中的矿物残片到被收藏的数字雕塑。岩体外壳由切面限定，Spinodoid 随机场与局部权重共同决定孔道的显露。作品将风化转译为可调的造型过程，不用于地质预测。
 
@@ -19,7 +23,7 @@
 
 Vite 6、原生 JavaScript、Three.js r180、GSAP 与 Lucide。src/core 管理随机场、笔触和网格，src/worker.js 异步生成，stage.js 与 material.js 管理原始场景，exhibition.js 管理布展，museum.js 管理档案。public 存放图标，scripts 存放测试与生成工具。无需后端或密钥。
 
-部署步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)，验收范围见 [TEST_REPORT.md](TEST_REPORT.md)。下方为开发历史，以本文开头的 4.1.0 操作为准。
+部署步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)，验收范围见 [TEST_REPORT.md](TEST_REPORT.md)。下方为开发历史，以本文开头的 4.2.0 操作为准。
 
 # EROSION 4.0.0 · 2026-12-18
 

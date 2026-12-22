@@ -1,3 +1,7 @@
+# 蚀石 EROSION · 4.2.0
+
+开场使用同一实时网格。移动指针或触屏滑动观察岩体，点击「进入创作」或按 Enter / 空格进入参数界面。开启减少动态效果时立即进入。刷新重看，切换场景不重播。离线版与在线版使用相同入口。
+
 # EROSION 4.1.0 · 2026-12-22
 
 GALLERY 新增布展编辑器，使用独立的摆位、材质、光照标签。保留 V4 生成、笔触、时间轴与档案。配置见 src/config/exhibition.js。配方 schemaVersion 5 新增 exhibition，旧数据缺字段时使用默认值。外部 GLB 只在布展会话中使用。提交前运行 npm test、npm run build。待验证事项见 TEST_REPORT.md。私有 GitHub 与公开 Vercel 分开管理。以下为历史记录。
