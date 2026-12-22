@@ -1,0 +1,181 @@
+body:not([data-env="2"]) #install {
+  display: none;
+}
+#install {
+  color: #bf4720;
+  font-weight: 600;
+}
+#exhibit[open] {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 352px;
+  grid-template-rows: 100%;
+  background: white;
+  color: #252524;
+  font:
+    13px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+}
+#exhibit [hidden] {
+  display: none !important;
+}
+#exhibit .screen {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #fafafa;
+}
+#exhibit .stamp,
+#exhibit #frame {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  letter-spacing: 0.1em;
+}
+#exhibit #frame {
+  top: auto;
+  bottom: 24px;
+  background: white;
+}
+#exhibit .settings {
+  overflow: auto;
+  padding: 22px;
+  border-left: 1px solid #ddd;
+}
+#exhibit .row,
+#exhibit label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+#exhibit button,
+#exhibit select,
+#exhibit input[type="number"] {
+  border: 1px solid #ddd;
+  color: #282825;
+  background: #fff;
+  border-radius: 5px;
+  padding: 8px 10px;
+  font: 12px Arial;
+  white-space: nowrap;
+  min-height: 34px;
+}
+#exhibit button:hover,
+#exhibit button.sel {
+  background: #232323;
+  color: white;
+}
+#exhibit button:disabled {
+  opacity: 0.42;
+}
+#exhibit .tabs {
+  margin: 22px 0;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+}
+#exhibit .row:not(:first-child) button {
+  flex: 1;
+}
+#exhibit #status,
+#exhibit p {
+  line-height: 1.75;
+  font-size: 12px;
+  color: #656565;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+#exhibit p {
+  margin-top: 24px;
+  border-top: 1px solid #ddd;
+  padding-top: 14px;
+}
+#exhibit select {
+  width: 100%;
+  margin-bottom: 16px;
+}
+#exhibit input {
+  accent-color: #d65528;
+  appearance: auto;
+  position: static;
+  opacity: 1;
+}
+#exhibit input[type="number"] {
+  width: 78px;
+}
+#exhibit input[type="range"] {
+  width: 36%;
+  height: 15px;
+  background: none;
+}
+#exhibit #dial {
+  position: relative;
+  margin: 18px auto;
+  width: 148px;
+  height: 148px;
+  touch-action: none;
+  border-radius: 50%;
+  border: 1px solid #bbb;
+  background:
+    linear-gradient(transparent 49.7%, #ccc 50%, transparent 50.3%),
+    linear-gradient(90deg, transparent 49.7%, #ccc 50%, transparent 50.3%),
+    radial-gradient(white 49%, #ddd 50%, #fafafa 51%);
+}
+#dial i {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #ee6229;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 5px #ec64242a;
+}
+#dial:before,
+#dial:after {
+  position: absolute;
+  font: 10px monospace;
+  color: #888;
+  content: "+Z";
+  left: 46%;
+  bottom: -15px;
+}
+#dial:after {
+  content: "+X";
+  left: 104%;
+  bottom: 46%;
+}
+@media (max-width: 760px) {
+  #exhibit[open] {
+    grid-template-columns: 100%;
+    grid-template-rows: 42% 58%;
+  }
+  #exhibit .settings {
+    padding: 14px;
+    border-top: 1px solid #ddd;
+  }
+  #exhibit .stamp {
+    left: 12px;
+    top: 12px;
+  }
+  #exhibit #frame {
+    bottom: 10px;
+    left: 10px;
+  }
+  #exhibit button {
+    padding: 7px;
+  }
+  body[data-env="2"] #about {
+    display: none;
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EROSION · 蚀石 — Spinodoid Generative Sculpting</title>
+  </head>
+  <body>
+    <canvas aria-label="三维雕塑"></canvas>
+    <div id="lens" hidden><canvas></canvas></div>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+        >
+          <path
+            d="M2 26 14 7 31 4 38 18 26 35 11 35Z M2 26 18 22 31 4 M18 22 26 35 M9 29 20 26 34 10 M15 32 23 30 36 14 M7 18 22 15 M11 12 26 10"
+          /></svg
+        >EROSION <span>蚀石</span>
+      </div>
+      <nav id="env"></nav>
+      <div class="tools">
+        <button id="install">布展 ↗</button>
+        <button id="about" title="作品说明">ABOUT</button
+        ><button id="archive" title="作品档案">
+          <i data-lucide="layers"></i><span>作品档案</span></button
+        ><button id="full" title="全屏 F"><i data-lucide="maximize"></i></button
+        ><button id="panel" title="参数面板">
+          <i data-lucide="sliders-horizontal"></i>
+        </button>
+      </div>
+    </header>
+    <section id="label">
+      <div id="category">SPINODOID &nbsp; / &nbsp; GENERATIVE SCULPTING</div>
+      <div id="title"></div>
+      <div id="metrics"></div>
+    </section>
+    <aside>
+      <div class="heading">
+        参数控制 <small>PARAMETERS</small
+        ><button id="reset" title="重置参数">
+          <i data-lucide="rotate-ccw"></i></button
+        ><button id="collapse" title="收起"><i data-lucide="minus"></i></button>
+      </div>
+      <div id="tabs"></div>
+      <div id="scroll"></div>
+      <div class="actions">
+        <button id="undo" title="撤销"><i data-lucide="undo-2"></i></button
+        ><button id="redo" title="重做"><i data-lucide="redo-2"></i></button
+        ><button id="export"><i data-lucide="download"></i>导出</button
+        ><button id="save"><i data-lucide="bookmark"></i>捕获标本</button>
+      </div>
+    </aside>
+    <footer>
+      <div id="help"></div>
+      <nav id="views"></nav>
+      <div class="tools">
+        <button id="pause" title="暂停或继续"></button
+        ><button id="camera" title="截图"><i data-lucide="camera"></i></button
+        ><button id="home" title="视角复位"><i data-lucide="focus"></i></button
+        ><button id="hide" title="隐藏界面 H">
+          <i data-lucide="eye-off"></i>
+        </button>
+      </div>
+    </footer>
+    <div role="status" id="notice">正在生成岩体…</div>
+    <button id="show" title="显示界面">显示界面</button>
+    <dialog>
+      <button id="close" title="关闭">×</button>
+      <article></article>
+    </dialog>
+    <input hidden type="file" id="file" accept=".json,.glb" />
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
