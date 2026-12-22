@@ -1,0 +1,17 @@
+node_modules
+dist
+output
+*.log
+layout.html
+.vite/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+coverage/
+.cache/
+*.tmp
+.openai/
+*OFFLINE.html
