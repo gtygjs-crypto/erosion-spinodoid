@@ -54,12 +54,10 @@
  #arrival:not(.look){background:linear-gradient(#000b,transparent 14%,transparent 27%,#000 45%,transparent 78%)}
 }
 #arrival[hidden]{display:none}
-#arrival:not(.look){background:#020202}
 #arrival .plate{position:absolute;pointer-events:none}
 #arrival .object,#arrival .reflection{display:block;width:100%;height:auto}
-#arrival:not(.look) .plate{width:max(114vw,102vh);bottom:61%;left:50%;transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px));transition:transform .75s ease-out;filter:grayscale(1) contrast(1.16) brightness(1.85)}
+#arrival:not(.look) .plate{display:none}
 #arrival:not(.look) .reflection{display:none}
-#arrival:not(.look):before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(#000a,transparent 16%);pointer-events:none}
 #arrival .top{z-index:2}
 #arrival.look{
  --w:min(47vh,66vw);--base:65%;
@@ -79,3 +77,4 @@
 #arrival .index{font-size:12px;letter-spacing:.14em}
 #museumHome small{font-size:11px;letter-spacing:.05em;color:inherit}
 @media(max-width:760px){#museumHome{font-size:0;gap:4px}#museumHome small{font-size:12px}#arrival.look .bottom{flex-direction:row;align-items:center;gap:4px}#arrival .index{font-size:10px;letter-spacing:0}#arrival .editPiece{min-width:0;font-size:13px}}
+body:not(.coverReady) #arrival:not(.look) .plate{display:block;left:50%;bottom:30%;width:max(112vw,104vh);transform:translateX(-50%);filter:grayscale(1) brightness(2.15) contrast(1.2);mask-image:linear-gradient(black 74%,transparent 95%)}

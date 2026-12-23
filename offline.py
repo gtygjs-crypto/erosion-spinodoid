@@ -13,4 +13,4 @@ j=j.replace('new Worker(workerSrc,{type:"module"})','new Worker(workerSrc)')
 assert 'import.meta' not in j
 h=re.sub('<link rel="stylesheet".*?>',lambda m:'<style>'+next(a.glob('*.css')).read_text()+'</style>',h)
 h=re.sub('<script type="module".*?</script>',lambda m:'<script type="module">'+j.replace('</script','<\\/script')+'</script>',h)
-Path('EROSION-V4.4.0-OFFLINE.html').write_text(h)
+Path('EROSION-V4.5.0-OFFLINE.html').write_text(h)

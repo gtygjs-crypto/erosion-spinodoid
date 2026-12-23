@@ -8,6 +8,8 @@ const still=matchMedia('(prefers-reduced-motion: reduce)')
 const paths=['M1 21 15 6 26 4 32 19 22 24Z M1 21 21 15 26 4 M21 15 22 24','M11 25 9 14 19 1 24 18 21 25Z M19 1 15 16 21 25 M9 14 15 16 24 18','M1 15 6 9 32 6 29 14 32 19 4 22Z M1 15 29 14 M5 18 24 17','M5 13 16 2 28 9 25 21 12 25Z M5 13 18 15 28 9 M16 2 18 15 12 25']
 const q=s=>cover.querySelector(s)
 let front=true,piece=0
+export const aim={x:0,y:0}
+export const onCover=()=>front && !cover.hidden
 const names=['斜坡岩','裂峰岩','断层岩','棱晶岩']
 let ready=false,visited=false
 const rail=q('.rail'),open=q('.openSeries'),edit=q('.editPiece')
@@ -28,6 +30,7 @@ function browse(i){
 }
 function home(){
  front=true
+ aim.x=aim.y=0
  piece=0
  label()
  cover.classList.remove('look')
@@ -57,13 +60,14 @@ const lock=e=>{
 window.addEventListener('keydown',lock,true)
 cover.onpointermove=e=>{
  if(!front||still.matches)return
- plate.style.setProperty('--dx',(e.clientX/innerWidth-.5)*3+'vw')
- plate.style.setProperty('--dy',(e.clientY/innerHeight-.5)*4+'vh')
+ aim.x=e.clientX/innerWidth-.5
+ aim.y=e.clientY/innerHeight-.5
 }
+cover.onpointerleave=()=>{aim.x=aim.y=0}
 let startX
 cover.onpointerdown=e=>{startX=e.target.closest('button')?null:e.clientX}
 cover.onpointerup=e=>{
- if(startX!=null&&Math.abs(e.clientX-startX)>65)browse((piece+(e.clientX<startX?1:3))%4)
+ if(!front&&startX!=null&&Math.abs(e.clientX-startX)>65)browse((piece+(e.clientX<startX?1:3))%4)
  startX=null
 }
 edit.onclick=()=>{

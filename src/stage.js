@@ -52,6 +52,7 @@ target.depthTexture.format = T.DepthStencilFormat;
 const post = new T.Scene(),
   flat = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postU = {
+  coverPass:{value:false},
   image: { value: target.texture },
   zmap: { value: target.depthTexture },
   strength: { value: 0 },
@@ -68,6 +69,7 @@ post.add(
       uniforms: postU,
       vertexShader: `varying vec2 tex;void main(){tex=uv;gl_Position=vec4(position.xy,0.,1.);}`,
       fragmentShader: `
+uniform bool coverPass;
 varying vec2 tex; uniform sampler2D image,zmap; uniform float strength,blur,focus,expGain;uniform vec2 px,clip;
 void main(){
  float z=texture2D(zmap,tex).x;
@@ -85,6 +87,13 @@ void main(){
  c=(c+glow*strength/12.)*expGain;
  gl_FragColor=vec4(clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.),1.);
  #include <colorspace_fragment>
+ if(coverPass){
+   vec3 q=fract(gl_FragCoord.xyx*.1031);
+   q+=dot(q,q.yzx+33.33);
+   float n=fract((q.x+q.y)*q.z)-.5;
+   float l=dot(gl_FragColor.rgb,vec3(.299,.587,.114));
+   gl_FragColor.rgb=z>=1.?vec3(.012):vec3(clamp(l*1.66+.14+n*.18,0.,1.));
+ }
 }`,
     }),
   ),
@@ -477,8 +486,9 @@ canvas.onpointermove = (e) => {
   kick = Math.min(0.09, kick + Math.abs(e.movementX) * 0.0005);
 };
 const lastSafe = V();
-let ratio = 1;
+let settled=false, ratio = 1;
 function resize(w, h) {
+  settled=false;
   renderer.setSize(w, h, false);
   target.setSize(w, h);
   postU.px.value.set(1 / w, 1 / h);
@@ -688,6 +698,45 @@ function paint(p, dt = 0, full = false) {
   renderer.setRenderTarget(null);
   renderer.render(post, flat);
 }
+// Reuse the renderer and post pass, keeping the opening sculpture independent of edits.
+import { aim, onCover } from './landing.js'
+const intro = new T.Scene(), lens = camera.clone()
+let stone, gain, bloom
+function rememberCover(){
+  const copy=sculpture()
+  copy.mat.copy(mat)
+  for(const k in u) copy.uniforms[k].value=u[k].value?.clone?.() ?? u[k].value
+  stone=new T.Mesh(mesh.geometry.clone(),copy.mat)
+  stone.rotation.set(.095,.17,0)
+  intro.environment=scene.environment
+  intro.add(stone,key.clone(),rim.clone(),sky.clone())
+  gain=postU.expGain.value
+  bloom=postU.strength.value
+  lens.position.copy(camera.position)
+  lens.lookAt(0,0,0)
+}
+function drawCover(dt){
+  const w=innerWidth,h=innerHeight, portrait=w<=h
+  const ease=reduced?1:1-Math.exp(-dt*5)
+  const x=.095+aim.y*.48, y=.17+aim.x*1.04
+  const close=Math.abs(x-stone.rotation.x)+Math.abs(y-stone.rotation.y)<.0003
+  if(settled && close && lens.view.fullWidth===w && lens.view.fullHeight===h)return
+  settled=close
+  stone.rotation.x+=(x-stone.rotation.x)*ease
+  stone.rotation.y+=(y-stone.rotation.y)*ease
+  lens.zoom=portrait?3.18:2.6
+  lens.setViewOffset(w,h,0,h*(portrait?.55:.615),w,h)
+  postU.coverPass.value=true
+  postU.blur.value=0
+  postU.expGain.value=gain
+  postU.strength.value=bloom
+  renderer.setRenderTarget(target)
+  renderer.render(intro,lens)
+  renderer.setRenderTarget(null)
+  renderer.render(post,flat)
+  postU.coverPass.value=false
+  document.body.classList.add("coverReady")
+}
 export function loop(get) {
   let cost = 0,
     frames = 0;
@@ -703,7 +752,7 @@ export function loop(get) {
     }
     if (
       !mesh ||
-      document.hidden || document.body.classList.contains("opening") ||
+      document.hidden || (stone && document.body.classList.contains("opening") && !onCover()) ||
       document.querySelector("dialog.museum[open],#exhibit[open]")
     )
       return;
@@ -723,7 +772,12 @@ export function loop(get) {
       ratio = Math.min(0.72, 1100 / innerWidth);
       resize(Math.round(innerWidth * ratio), Math.round(innerHeight * ratio));
     }
-    paint(get(), dt);
+    if(!stone){
+      paint(get(),dt)
+      rememberCover()
+    }
+    if(onCover()) drawCover(dt)
+    else {settled=false;paint(get(),dt)}
     fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     gl.flush();
     if (mesh && frames++ < 90) cost += dt;
