@@ -52,7 +52,6 @@ target.depthTexture.format = T.DepthStencilFormat;
 const post = new T.Scene(),
   flat = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postU = {
-  edition:{value:new T.Vector3()},
   image: { value: target.texture },
   zmap: { value: target.depthTexture },
   strength: { value: 0 },
@@ -69,17 +68,6 @@ post.add(
       uniforms: postU,
       vertexShader: `varying vec2 tex;void main(){tex=uv;gl_Position=vec4(position.xy,0.,1.);}`,
       fragmentShader: `
-uniform vec3 edition;
-float speck(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float haze(vec2 p){
- vec2 a=floor(p),f=fract(p);f=f*f*(3.-2.*f);
- return mix(mix(speck(a),speck(a+vec2(1,0)),f.x),mix(speck(a+vec2(0,1)),speck(a+1.),f.x),f.y);
-}
-float mist(vec2 p){
- float v=0.,amp=.53;
- for(int i=0;i<7;i++){v+=amp*haze(p);p=mat2(1.61,-1.23,1.23,1.61)*p+4.7;amp*=.49;}
- return v;
-}
 varying vec2 tex; uniform sampler2D image,zmap; uniform float strength,blur,focus,expGain;uniform vec2 px,clip;
 void main(){
  float z=texture2D(zmap,tex).x;
@@ -97,40 +85,6 @@ void main(){
  c=(c+glow*strength/12.)*expGain;
  gl_FragColor=vec4(clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.),1.);
  #include <colorspace_fragment>
- if(edition.x>0.){
-  vec2 st=tex-.5;st.x*=px.y/px.x;
-  float n=speck(gl_FragCoord.xy)-.5;
-  vec3 col=gl_FragColor.rgb;
-  if(edition.y<0.){
-    float l=dot(col,vec3(.299,.587,.114));
-    col=z>=1.?vec3(.012):vec3(clamp(l*1.66+.14+n*.18,0.,1.));
-  }else if(z>=1.){
-    float t=edition.z;
-    vec2 a=st-vec2(.02,-.215);
-    float sh=exp(-dot(a*a,vec2(16.,360.)));
-    if(edition.y<.5){
-      vec2 uv=st*2.+vec2(.23+t*.009,.08);
-      float h=mist(uv+mist(uv*1.35));
-      col=mix(vec3(.49,.56,.61),vec3(1.,.943,.86),smoothstep(.22,.78,h));
-      col+=.12*smoothstep(.48,.75,mist(uv*2.+h));
-    }else if(edition.y<1.5){
-      col=mix(vec3(.84,.89,.94),vec3(.34,.45,.55),smoothstep(-.4,.68,st.x+st.y*.62));
-      col+=.22*exp(-pow(abs(st.x+.31*st.y+.11)*5.,2.))-.42*sh;
-    }else if(edition.y<2.5){
-      float v=st.y+.073;
-      col=mix(vec3(.81,.85,.83)+.17*exp(-abs(v)*12.)-.16*sh,vec3(.018,.042,.057)+.045*st.y,smoothstep(-.005,.005,v));
-      if(st.y<-.115){
-        vec2 r=vec2(tex.x,.77-tex.y);
-        if(texture2D(zmap,r).x<1.)col*=1.-.28*exp((st.y+.115)*9.);
-      }
-    }else{
-      float b=st.y-.7*st.x;
-      col=vec3(.93,.86,.765)*(.87+.2*smoothstep(-.46,.1,b)-.18*smoothstep(.26,.68,b))-.39*sh;
-    }
-    col+=n*.037;
-  }
-  gl_FragColor.rgb=mix(gl_FragColor.rgb,col,edition.x);
- }
 }`,
     }),
   ),
@@ -523,8 +477,6 @@ canvas.onpointermove = (e) => {
   kick = Math.min(0.09, kick + Math.abs(e.movementX) * 0.0005);
 };
 const lastSafe = V();
-import { landing, aim, front, piece } from './landing.js'
-let coverZoom=1;
 let ratio = 1;
 function resize(w, h) {
   renderer.setSize(w, h, false);
@@ -546,15 +498,11 @@ function paint(p, dt = 0, full = false) {
   goal = W - w;
   const ease = full || reduced ? 1 : 1 - Math.exp(-dt * 10);
   shift += (goal - shift) * ease;
-  coverZoom+=(front-coverZoom)*(reduced?1:1-Math.exp(-dt*6))
-  const portrait=W<=H
-  camera.zoom=1+landing*((portrait?.73:.78)-1+coverZoom*(portrait?2.45:1.82))
-  postU.edition.value.set(landing,front?-1:piece,reduced?0:elapsed)
   camera.setViewOffset(
     W,
     H,
-    full ? 0 : shift * 0.5 * (1-landing),
-    full ? 0 : (H - h) * 0.5 * (1-landing) + H*landing*((portrait?.09:.035)+coverZoom*(portrait?.46:.58)),
+    full ? 0 : shift * 0.5,
+    full ? 0 : (H - h) * 0.5,
     W,
     H,
   );
@@ -604,7 +552,7 @@ function paint(p, dt = 0, full = false) {
     1,
   );
   const blend = galleryMix * galleryMix * (3 - 2 * galleryMix);
-  space.visible = blend < 1 && landing<1;
+  space.visible = blend < 1;
   shardMat.opacity = 1 - blend;
   dots.material.opacity = 0.8 * (1 - blend);
   scene.background.setScalar(0.002 + blend * 0.96);
@@ -620,10 +568,10 @@ function paint(p, dt = 0, full = false) {
     (drift * (Math.sin(time) + kick * 8) - root.position.y) * inertia;
   const follow = deep && free ? p.parallax * 0.003 : 0;
   root.rotation.x +=
-    (aim.y * landing * .36 + pointer.y * follow + drift * Math.sin(time * 0.56) - root.rotation.x) *
+    (pointer.y * follow + drift * Math.sin(time * 0.56) - root.rotation.x) *
     inertia;
   root.rotation.y +=
-    (aim.x * landing * .88 + pointer.x * follow + drift * Math.cos(time * 0.38) - root.rotation.y) *
+    (pointer.x * follow + drift * Math.cos(time * 0.38) - root.rotation.y) *
     inertia;
   root.rotation.z +=
     (drift * Math.sin(time * 0.37) - root.rotation.z) * inertia;
@@ -755,7 +703,7 @@ export function loop(get) {
     }
     if (
       !mesh ||
-      document.hidden ||
+      document.hidden || document.body.classList.contains("opening") ||
       document.querySelector("dialog.museum[open],#exhibit[open]")
     )
       return;

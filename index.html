@@ -6,17 +6,18 @@
     <title>EROSION · 蚀石 — Spinodoid Generative Sculpting</title>
   </head>
   <body class="opening">
-    <div id="arrival" role="dialog" aria-modal="true" aria-label="蚀石 · 作品系列">
-      <div class="top"><b>蚀石　ER /</b><span class="coverOnly">SCULPTURE SERIES　—　01</span><button class="details returnCover">↖　返回封面</button></div>
-      <div class="strip"><div class="mark coverOnly" id="work-title">EROSION</div><div class="notes coverOnly">FOUR FORMS<br>IN FOUR SPACES</div><div class="rail"></div><div class="coverOnly notes">● ●　 /　 04<br>SPINODOID</div></div>
+    <div id="arrival" role="dialog" aria-modal="true" aria-label="蚀石 · 博物馆">
+      <div class="plate" aria-hidden="true"><img class="object" alt=""><img class="reflection" alt=""></div>
+      <div class="top"><b>蚀石　ER /</b><span class="coverOnly">EROSION　/　MUSEUM</span><button class="details returnCover">↖　返回首页</button></div>
+      <div class="strip"><div class="mark coverOnly" id="work-title">EROSION</div><div class="notes coverOnly">FOUR FORMS<br>ONE MATERIAL</div><div class="rail"></div><div class="coverOnly notes">● ●　 /　 04<br>SPINODOID</div></div>
       <button class="details prev" aria-label="上一件">←</button><button class="details next" aria-label="下一件">→</button>
-      <div class="bottom"><div class="intro coverOnly">从宇宙残片到艺术标本<br><span>FROM COSMIC FRAGMENT TO SCULPTURAL SPECIMEN</span></div><button class="openSeries coverOnly">生成岩体中 …</button>
-      <div class="details" aria-live="polite"><div class="index"></div><h1 class="piece"></h1><p class="caption"></p></div><button class="details editPiece"></button></div>
+      <div class="bottom"><div class="intro coverOnly">从宇宙残片到艺术标本<br><span>FROM COSMIC FRAGMENT TO SCULPTURAL SPECIMEN</span></div><button class="openSeries coverOnly">进入博物馆　↗</button>
+      <div class="details" aria-live="polite"><div class="index"></div></div><button class="details editPiece"></button></div>
     </div>
     <canvas aria-label="三维雕塑"></canvas>
     <div id="lens" hidden><canvas></canvas></div>
     <header>
-      <div class="brand">
+      <button class="brand" id="museumHome" title="返回首页" aria-label="返回首页">
         <svg
           viewBox="0 0 40 40"
           fill="none"
@@ -26,8 +27,8 @@
           <path
             d="M2 26 14 7 31 4 38 18 26 35 11 35Z M2 26 18 22 31 4 M18 22 26 35 M9 29 20 26 34 10 M15 32 23 30 36 14 M7 18 22 15 M11 12 26 10"
           /></svg
-        >EROSION <span>蚀石</span>
-      </div>
+        >EROSION <span>蚀石</span><small>↖ 首页</small>
+      </button>
       <nav id="env"></nav>
       <div class="tools">
         <button id="install">布展 ↗</button>
