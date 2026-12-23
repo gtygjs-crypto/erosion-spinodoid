@@ -1,5 +1,5 @@
 import './landing.css'
-import { readyToEnter } from './landing.js'
+import { bindSeries, readyToEnter } from './landing.js'
 import { portableMesh } from "./material.js";
 import { museum, collect } from "./museum";
 import "./style.css";
@@ -206,7 +206,7 @@ function generate(preview = false, fit = false, after) {
   const id = ++serial;
   clearTimeout(timer);
   waiting = true;
-  if (!preview) notify("正在生成岩体…", true);
+  if (!preview && !document.body.classList.contains("opening")) notify("正在生成岩体…", true);
   const run = () => {
     if (!preview && draft?.busy) {
       draft.terminate();
@@ -555,7 +555,7 @@ function saveFile(blob, ext) {
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
 const recipe = () => ({
-  version: "4.2.0",
+  version: "4.3.0",
   schemaVersion: 5,
   exhibition: p.exhibition,
   p: { ...p },
@@ -728,6 +728,14 @@ $("#file").onchange = async (e) => {
 };
 render();
 S.loop(() => p);
+bindSeries((shape,done)=>{
+  const designs=[
+    {},{erosion:75,coverage:34,az:82,el:68},{erosion:72,coverage:38,az:5,el:4},{erosion:63,coverage:31,regions:1}
+  ]
+  Object.assign(p,defaults,{shape},preset([6,5,0,1][shape]),designs[shape])
+  render()
+  generate(false,true,()=>{show4();done()})
+})
 generate(false, true, readyToEnter);
 import { sound } from "./audio";
 sound(() => p);

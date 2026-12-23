@@ -1,6 +1,8 @@
-# 蚀石 EROSION · 4.2.0
+# 蚀石 EROSION · 4.3.0
 
-开场使用同一实时网格。移动指针或触屏滑动观察岩体，点击「进入创作」或按 Enter / 空格进入参数界面。开启减少动态效果时立即进入。刷新重看，切换场景不重播。离线版与在线版使用相同入口。
+黑白封面 → 浏览系列或直接选择轮廓图标 → 左右切换作品 → 定制此件 → ORBIT 参数实验 → GALLERY 布展和标本收藏。支持左右方向键、滑动及按钮，选览时 Esc 返回封面。刷新前请保存编辑结果。线上与离线采用同一路径。
+
+浮岸 RIDGE · 云层与金属矿岩。冷锋 PEAK · 冷银与磨砂金属。潮线 STRATA · 黑白地平线与黑钛。余温 FACET · 暖砂与天然砂岩。选览的光景仅用于展示，编辑沿用选中网格和材质。
 
 ## 作品说明
 
@@ -23,7 +25,7 @@
 
 Vite 6、原生 JavaScript、Three.js r180、GSAP 与 Lucide。src/core 管理随机场、笔触和网格，src/worker.js 异步生成，stage.js 与 material.js 管理原始场景，exhibition.js 管理布展，museum.js 管理档案。public 存放图标，scripts 存放测试与生成工具。无需后端或密钥。
 
-部署步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)，验收范围见 [TEST_REPORT.md](TEST_REPORT.md)。下方为开发历史，以本文开头的 4.2.0 操作为准。
+部署步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)，验收范围见 [TEST_REPORT.md](TEST_REPORT.md)。下方为开发历史，以本文开头的 4.3.0 操作为准。
 
 # EROSION 4.0.0 · 2026-12-18
 

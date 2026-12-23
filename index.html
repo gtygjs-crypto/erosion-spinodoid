@@ -6,11 +6,12 @@
     <title>EROSION · 蚀石 — Spinodoid Generative Sculpting</title>
   </head>
   <body class="opening">
-    <div id="arrival" role="dialog" aria-modal="true" aria-labelledby="work-title">
-      <div class="cap"><span><i></i>ORBIT　 /　 01</span><span>SPINODOID　·　WEBGL</span></div>
-      <div><b>蚀石</b><h1 id="work-title">EROSION</h1><p>从宇宙残片到艺术标本</p>
-      <button disabled><span>生成岩体中</span><em aria-hidden="true">→</em></button></div>
-      <div class="base"><span>移动或滑动探索岩体</span><span>PARAMETRIC SCULPTURE</span></div>
+    <div id="arrival" role="dialog" aria-modal="true" aria-label="蚀石 · 作品系列">
+      <div class="top"><b>蚀石　ER /</b><span class="coverOnly">SCULPTURE SERIES　—　01</span><button class="details returnCover">↖　返回封面</button></div>
+      <div class="strip"><div class="mark coverOnly" id="work-title">EROSION</div><div class="notes coverOnly">FOUR FORMS<br>IN FOUR SPACES</div><div class="rail"></div><div class="coverOnly notes">● ●　 /　 04<br>SPINODOID</div></div>
+      <button class="details prev" aria-label="上一件">←</button><button class="details next" aria-label="下一件">→</button>
+      <div class="bottom"><div class="intro coverOnly">从宇宙残片到艺术标本<br><span>FROM COSMIC FRAGMENT TO SCULPTURAL SPECIMEN</span></div><button class="openSeries coverOnly">生成岩体中 …</button>
+      <div class="details" aria-live="polite"><div class="index"></div><h1 class="piece"></h1><p class="caption"></p></div><button class="details editPiece"></button></div>
     </div>
     <canvas aria-label="三维雕塑"></canvas>
     <div id="lens" hidden><canvas></canvas></div>
@@ -72,7 +73,7 @@
         </button>
       </div>
     </footer>
-    <div role="status" id="notice">正在生成岩体…</div>
+    <div role="status" id="notice"></div>
     <button id="show" title="显示界面">显示界面</button>
     <dialog>
       <button id="close" title="关闭">×</button>
